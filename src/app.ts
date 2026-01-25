@@ -3,7 +3,7 @@ import express, { Express } from "express";
 // Initialize Express application
 const app: Express = express();
 
-// Define a route
+// Health check
 app.get("/api/v1/health", (req, res) => {
     res.json({
         status: "OK",
