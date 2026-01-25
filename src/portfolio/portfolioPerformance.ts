@@ -5,3 +5,13 @@ interface PortfolioPerformance {
     percentageChange: number,
     performanceSummary: string
 }
+
+function calculatePortfolioPerformance(
+    initialInvestment: number, 
+    currentValue: number
+): PortfolioPerformance {
+    let profitOrLoss = currentValue - initialInvestment;
+    let percentageChange = profitOrLoss / initialInvestment * 100;
+
+    let performanceSummary = percentageChange
+}
