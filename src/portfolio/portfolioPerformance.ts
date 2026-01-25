@@ -14,4 +14,12 @@ function calculatePortfolioPerformance(
     let percentageChange = profitOrLoss / initialInvestment * 100;
 
     let performanceSummary = percentageChange
+
+    return {
+        initialInvestment,
+        currentValue,
+        profitOrLoss,
+        percentageChange,
+        performanceSummary
+    };
 }
