@@ -1,5 +1,5 @@
 import express, { Express } from "express";
-import { calculatePortfolioPerformance } from "./portfolio/portfolioPerformance";
+import { calculatePortfolioPerformance, PortfolioPerformance } from "./portfolio/portfolioPerformance";
 
 // Initialize Express application
 const app: Express = express();
@@ -17,7 +17,7 @@ app.get("/api/v1/health", (req, res) => {
 app.get("/api/v1/portfolio/performance", (req, res) => {
     const investment: number = Number(req.query.initialInvestment);
     const value: number = Number(req.query.currentValue);
-    const calculation = calculatePortfolioPerformance(investment, value);
+    const calculation: PortfolioPerformance = calculatePortfolioPerformance(investment, value);
 
     res.json(calculation);
 });

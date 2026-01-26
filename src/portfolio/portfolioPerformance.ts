@@ -1,4 +1,4 @@
-interface PortfolioPerformance {
+export interface PortfolioPerformance {
     initialInvestment: number,
     currentValue: number,
     profitOrLoss: number,
@@ -10,8 +10,8 @@ export function calculatePortfolioPerformance(
     initialInvestment: number, 
     currentValue: number
 ): PortfolioPerformance {
-    let profitOrLoss = currentValue - initialInvestment;
-    let percentageChange = profitOrLoss / initialInvestment * 100;
+    const profitOrLoss: number = currentValue - initialInvestment;
+    const percentageChange: number = profitOrLoss / initialInvestment * 100;
 
     let performanceSummary: string;
     switch (true) {

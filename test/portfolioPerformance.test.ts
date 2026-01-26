@@ -1,9 +1,9 @@
-import { calculatePortfolioPerformance } from "../src/portfolio/portfolioPerformance";
+import { calculatePortfolioPerformance, PortfolioPerformance } from "../src/portfolio/portfolioPerformance";
 
 describe("calculatePortfolioPerformance", () => {
 
     it("Returns excellent performance when gains are >= 30%", () => {
-        const result = calculatePortfolioPerformance(10000, 16000);
+        const result: PortfolioPerformance = calculatePortfolioPerformance(10000, 16000);
 
         expect(result).toEqual({
             initialInvestment: 10000,
@@ -15,7 +15,7 @@ describe("calculatePortfolioPerformance", () => {
     });
 
     it("Returns solid gain when gains are >= 10%", () => {
-        const result = calculatePortfolioPerformance(10000, 11500);
+        const result: PortfolioPerformance = calculatePortfolioPerformance(10000, 11500);
 
         expect(result).toEqual({
             initialInvestment: 10000,
@@ -27,7 +27,7 @@ describe("calculatePortfolioPerformance", () => {
     });
 
     it("Returns modest gain when gains are < 10% but > 0", () => {
-        const result = calculatePortfolioPerformance(10000, 10500);
+        const result: PortfolioPerformance = calculatePortfolioPerformance(10000, 10500);
 
         expect(result).toEqual({
             initialInvestment: 10000,
@@ -39,7 +39,7 @@ describe("calculatePortfolioPerformance", () => {
     });
 
     it("Returns no change when gains and loss are 0", () => {
-        const result = calculatePortfolioPerformance(10000, 10000);
+        const result: PortfolioPerformance = calculatePortfolioPerformance(10000, 10000);
 
         expect(result).toEqual({
             initialInvestment: 10000,
@@ -51,7 +51,7 @@ describe("calculatePortfolioPerformance", () => {
     });
 
     it("Returns minor loss when loss is >= -10%", () => {
-        const result = calculatePortfolioPerformance(10000, 9000);
+        const result: PortfolioPerformance = calculatePortfolioPerformance(10000, 9000);
 
         expect(result).toEqual({
             initialInvestment: 10000,
