@@ -19,7 +19,7 @@ export function calculatePortfolioPerformance(
             performanceSummary = "Excellent performance! Your investments are doing great."
             break;
         case percentageChange >= 10:
-            performanceSummary = "Solid gain. Keep monitoring your investments"
+            performanceSummary = "Solid gain. Keep monitoring your investments."
             break;
         case percentageChange > 0:
             performanceSummary = "Modest gain. Your portfolio is growing slowly."
