@@ -1,4 +1,5 @@
 import express, { Express } from "express";
+import { calculatePortfolioPerformance } from "./portfolio/portfolioPerformance";
 
 // Initialize Express application
 const app: Express = express();
@@ -11,6 +12,14 @@ app.get("/api/v1/health", (req, res) => {
         timestamp: new Date().toISOString(),
         version: "1.0.0",
     });
+});
+
+app.get("/api/v1/portfolio/performance", (req, res) => {
+    const investment: number = Number(req.query.initialInvestment);
+    const value: number = Number(req.query.currentValue);
+    const calculation = calculatePortfolioPerformance(investment, value);
+
+    res.json(calculation);
 });
 
 export default app;
